@@ -104,6 +104,9 @@ jobs:
     runs-on: ubuntu-24.04
     environment: PROD
     needs: build
+    concurrency:
+      group: deploy-prod
+      cancel-in-progress: false
     env:
       resourceGroupName: cors-cache
       storageAccountName: corscache
