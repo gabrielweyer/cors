@@ -10,6 +10,9 @@ resource workspace 'Microsoft.OperationalInsights/workspaces@2025-07-01' = {
       name: 'PerGB2018'
     }
     retentionInDays: 30
+    workspaceCapping: {
+      dailyQuotaGb: 1
+    }
     features: {
       enableLogAccessUsingOnlyResourcePermissions: true
     }
@@ -35,6 +38,9 @@ resource storageAccount 'Microsoft.Storage/storageAccounts@2025-06-01' = {
   }
   properties: {
     accessTier: 'Hot'
+    allowBlobPublicAccess: false
+    minimumTlsVersion: 'TLS1_2'
+    supportsHttpsTrafficOnly: true
   }
 }
 
@@ -64,6 +70,8 @@ resource apiApp 'Microsoft.Web/sites@2025-03-01' = {
     httpsOnly: true
     serverFarmId: hostingPlan.id
     siteConfig: {
+      ftpsState: 'Disabled'
+      minTlsVersion: '1.2'
       netFrameworkVersion: 'v10.0'
     }
   }
