@@ -102,7 +102,7 @@ resource staticWebApp 'Microsoft.Web/staticSites@2025-03-01' = {
   properties: {
     branch: 'main'
     provider: 'GitHub'
-    repositoryUrl: 'https://github.com/gabrielweyer/jwt-viewer'
+    repositoryUrl: 'https://github.com/gabrielweyer/cors'
     buildProperties: {
       skipGithubActionWorkflowGeneration: true
     }
