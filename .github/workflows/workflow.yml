@@ -165,7 +165,7 @@ jobs:
           skip_app_build: true
           skip_api_build: true
       - name: Deploy API
-        run: az functionapp deploy --resource-group ${{ env.RESOURCE_GROUP_NAME }} --name 'cors-func' --src-path 'api/api.zip'
+        run: az functionapp deploy --resource-group ${{ env.RESOURCE_GROUP_NAME }} --name 'cors-func' --src-path 'api/api.zip' --type zip
 
   delete_preview_environment:
     name: Delete Static Web App Pull Request preview environment
