@@ -2,7 +2,7 @@
 @allowed(['westus2','centralus','eastus2','westeurope','eastasia'])
 param staticWebAppLocation string
 
-resource workspace 'Microsoft.OperationalInsights/workspaces@2025-07-01' = {
+resource workspace 'Microsoft.OperationalInsights/workspaces@2026-03-01' = {
   name: 'cors-log'
   location: staticWebAppLocation
   properties: {
@@ -29,7 +29,7 @@ resource applicationInsights 'Microsoft.Insights/components@2020-02-02' = {
   }
 }
 
-resource storageAccount 'Microsoft.Storage/storageAccounts@2025-06-01' = {
+resource storageAccount 'Microsoft.Storage/storageAccounts@2026-09-01' = {
   name: 'corsst'
   location: staticWebAppLocation
   kind: 'StorageV2'
